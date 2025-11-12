@@ -29,7 +29,6 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     username = models.CharField(max_length=50, unique=True, verbose_name='username')
     email = models.EmailField(unique=True)
     first_name = models.CharField(max_length=200, blank=True, null=True)
-    last_name = models.CharField(max_length=200, blank=True, null=True)
     phone = models.CharField(max_length=20, null=True, blank=True)
     is_active = models.BooleanField(default=True, verbose_name="active")
     is_staff = models.BooleanField(default=False, verbose_name="staff")

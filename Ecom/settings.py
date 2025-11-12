@@ -40,22 +40,22 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    'daphne',
+    # 'daphne',
     'django.contrib.staticfiles',
-    'channels',
+    # 'channels',
     'home.apps.HomeConfig',
     'merchant.apps.MerchantConfig',
 ]
 
 AUTH_USER_MODEL = 'home.CustomUser'
-ASGI_APPLICATION = "Ecom.asgi.application"
+# ASGI_APPLICATION = "Ecom.asgi.application"
 
 # Django Channels settings
-CHANNEL_LAYERS = {
-    "default": {
-        "BACKEND": "channels.layers.InMemoryChannelLayer",
-    },
-}
+# CHANNEL_LAYERS = {
+#     "default": {
+#         "BACKEND": "channels.layers.InMemoryChannelLayer",
+#     },
+# }
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

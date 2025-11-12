@@ -8,7 +8,7 @@ class UserAddForm(UserCreationForm):
     class Meta:
         model = CustomUser 
         # fields = "__all__"
-        fields = ["username","phone","pro_pic","email","first_name","last_name","password1","password2"]
+        fields = ["username","phone","pro_pic","email","first_name","password1","password2"]
 
 
         widgets = {
@@ -16,8 +16,7 @@ class UserAddForm(UserCreationForm):
             "phone":forms.NumberInput(attrs={"class":"form-control","placeholder":"Phone Number"}),
             "pro_pic":forms.FileInput(attrs={"class":"form-control"}),
             "email":forms.EmailInput(attrs={"class":"form-control","placeholder":"Email"}),
-            "first_name":forms.TextInput(attrs={"class":"form-control", "placeholder":"First Name"}),
-            "last_name":forms.TextInput(attrs={"class":"form-control", "placeholder":"Last Name"}),
+            "first_name":forms.TextInput(attrs={"class":"form-control", "placeholder":"Name "}),
         
         }
 
@@ -31,7 +30,7 @@ class UserUpdateForm(UserChangeForm):
     class Meta:
         model = CustomUser 
         # fields = "__all__"
-        fields = ["username","phone","pro_pic","email","first_name","last_name","password"]
+        fields = ["username","phone","pro_pic","email","first_name","password"]
 
 
         widgets = {
@@ -39,8 +38,7 @@ class UserUpdateForm(UserChangeForm):
             "phone":forms.NumberInput(attrs={"class":"form-control","placeholder":"Phone Number"}),
             "pro_pic":forms.ClearableFileInput(attrs={"class":"form-control"}),
             "email":forms.EmailInput(attrs={"class":"form-control","placeholder":"Email"}),
-            "first_name":forms.TextInput(attrs={"class":"form-control", "placeholder":"First Name"}),
-            "last_name":forms.TextInput(attrs={"class":"form-control", "placeholder":"Last Name"}),
+            "first_name":forms.TextInput(attrs={"class":"form-control", "placeholder":"Name"}),
         
         }
 

@@ -2,14 +2,51 @@
 {% block content %}
 
 <style>
-    .content{
-        padding: 20px;
+   body {
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        background-image: url('/static/images/bg1.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+    .content {
+        background-image: url('/static/images/regg.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        border-radius: 20px;
+        width: 100%;
+        max-width: 600px;
+        text-align: center;
+        padding: 50px;
         margin: auto;
         margin-top: 20px;
-        border: 1px solid gray;
-        border-radius: 20px;
-        width: 600px;
-            }
+    }
+    h2 {
+        color: #159339;
+        margin-bottom: 20px;
+    }
+    label {
+        font-weight: bold;
+    }
+    .btn-info {
+        background-color: #08661e;
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        color: #fff;
+    }
+    a {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
 </style>
 <div class="container">
     <div class="content">
@@ -28,14 +65,10 @@
                 {{fields.label}}:
 
                 {{fields}}
-                <br>
-
             {% endfor %}
-           <br><br>
+           <br>
             <button type="submit" class="btn btn-info">Register</button>
         </form>
-
-        <br>
         <br><br>
         Have an Account <a href="{%url 'signin' %}">Click HERE</a>
     </div>

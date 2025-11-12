@@ -2,10 +2,46 @@
 
 {% block merchant %}
 
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        background: #ffffff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        border-radius: 12px;
+        padding: 30px;
+        margin: 40px auto;
+        max-width: 1000px;
+    }
+
+    h2 {
+        color: #941035;
+        margin-bottom: 20px;
+    }
+
+    table.dataTable thead th {
+        background-color: #860d37;
+        color: #ffffff;
+        text-align: center;
+    }
+
+    .badge.bg-success {
+        background-color: #28a745 !important;
+    }
+
+    .badge.bg-warning {
+        background-color: #ffc107 !important;
+        color: #000;
+    }
+</style>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
 <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
 <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
 
@@ -42,7 +78,6 @@
                 <span class="badge bg-success">Completed</span>
                 {% else %}
                 <span class="badge bg-warning">Pending</span>
-
                 {% endif %}
             </td>
             <td>
@@ -50,7 +85,6 @@
                 <span class="badge bg-success">Completed</span>
                 {% else %}
                 <span class="badge bg-warning">Pending</span>
-
                 {% endif %}
                 </td>
         </tr>

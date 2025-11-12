@@ -1,14 +1,76 @@
-<!-- Product List -->
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: Arial, sans-serif;
+    }
 
+    h2 {
+        text-align: center;
+        color: #007bff;
+        margin-bottom: 30px;
+    }
+
+    .table {
+        width: 90%;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+    }
+
+    th, td {
+        text-align: center;
+        padding: 12px;
+    }
+
+    th {
+        background-color: #007bff;
+        color: #fff;
+    }
+
+    td {
+        border-bottom: 1px solid #ddd;
+    }
+
+    .btn-sm {
+        border-radius: 6px;
+        padding: 5px 15px;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        border: none;
+    }
+
+    .btn-danger:hover {
+        background-color: #c82333;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        border: none;
+    }
+
+    .btn-success:hover {
+        background-color: #218838;
+    }
+
+    .text-danger {
+        text-align: center;
+        font-weight: bold;
+        margin-top: 15px;
+    }
+</style>
+
+<!-- Product List -->
 <h2>Shopping Cart</h2>
 {% for message in messages %}
-
 <p class="text-danger">
     {{message}}
 </p>
-
 {% endfor %}
-<table class="table">
+<table class="table" id="cart_table">
     <thead>
         <tr>
             <th>Product</th>
@@ -40,7 +102,6 @@
 $(document).ready(function () {
     console.log("working");
 
-    // Use event delegation to attach event listeners to dynamically generated elements
     $("#cart_table").on("click", ".increase, .decrease", function () {
         var button = $(this);
         var cart_item_id = button.data("product");
@@ -51,14 +112,14 @@ $(document).ready(function () {
             type: "POST",
             data: {
                 cart_item_id: cart_item_id,
-                action: action,
-                csrfmiddlewaretoken: "{{ csrf_token }}"
+                action: action
             },
+            headers: { "X-CSRFToken": "{{ csrf_token }}" }, // Correct CSRF token handling
             success: function (response) {
                 console.log("Function is working");
                 if (response.success) {
                     console.log(response);
-                    $("#cart_table").html(response.html); // Update the cart
+                    $("#cart_table").html(response.html);
                 }
             },
             error: function (xhr, status, error) {

@@ -4,7 +4,7 @@ from channels.routing import ProtocolTypeRouter, URLRouter
 from home.router import websocket_urlpatterns
 from channels.auth import AuthMiddlewareStack
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "your_project.settings")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "Ecom.settings")
 
 application = ProtocolTypeRouter({
     "http": get_asgi_application(),

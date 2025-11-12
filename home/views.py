@@ -345,7 +345,8 @@ def book_service(request, service_id):
             booking.booked_by = request.user
             booking.service = service
             booking.save()
-            return redirect('service_user')  # Redirect to user's bookings
+            messages.success(request,"booking success....")
+            return redirect('myservice_booking')  # Redirect to user's bookings
     else:
         form = ServiceBookingForm()
     return render(request, 'services/book_service.html', {'form': form, 'service': service})
